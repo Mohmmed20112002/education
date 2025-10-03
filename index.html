@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم الطالب</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-graduation-cap"></i> لوحة الطالب</h2>
+            </div>
+            <ul class="sidebar-menu">
+                <li class="menu-item active" data-page="dashboard">
+                    <i class="fas fa-home"></i>
+                    <span>الرئيسية</span>
+                </li>
+                <li class="menu-item" data-page="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>الإعدادات</span>
+                </li>
+                <li class="menu-item" data-page="lessons">
+                    <i class="fas fa-book"></i>
+                    <span>الشروحات</span>
+                </li>
+                <li class="menu-item" data-page="exams">
+                    <i class="fas fa-clipboard-list"></i>
+                    <span>الامتحانات</span>
+                </li>
+                <li class="menu-item" data-page="payment">
+                    <i class="fas fa-credit-card"></i>
+                    <span>الدفع</span>
+                </li>
+                <li class="menu-item" data-page="grades">
+                    <i class="fas fa-chart-line"></i>
+                    <span>الدرجات</span>
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <button class="logout-btn" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>تسجيل الخروج</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="sidebar-toggle" id="sidebarToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 id="pageTitle">الرئيسية</h1>
+                </div>
+                <div class="header-right">
+                    <div class="user-info">
+                        <img src="pexels.jpg" alt="صورة الطالب" class="user-avatar">
+                        <span class="user-name">أحمد محمد</span>
+                    </div>
+                </div>
+                
+            </header>
+
+            <!-- Page Content -->
+            <div class="page-content">
+                <!-- Dashboard Page -->
+                <div id="dashboard" class="page active">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>12</h3>
+                                <p>الشروحات المكتملة</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-clipboard-list"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>8</h3>
+                                <p>الامتحانات المنجزة</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>85%</h3>
+                                <p>متوسط الدرجات</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>24</h3>
+                                <p>ساعة دراسة</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-grid">
+                        <div class="card">
+                            <h3>آخر الشروحات</h3>
+                            <div class="lesson-list">
+                                <div class="lesson-item">
+                                    <i class="fas fa-play-circle"></i>
+                                    <div class="lesson-info">
+                                        <h4>مقدمة في البرمجة</h4>
+                                        <p>تم إكمالها - 15 دقيقة</p>
+                                    </div>
+                                </div>
+                                <div class="lesson-item">
+                                    <i class="fas fa-play-circle"></i>
+                                    <div class="lesson-info">
+                                        <h4>أساسيات HTML</h4>
+                                        <p>تم إكمالها - 20 دقيقة</p>
+                                    </div>
+                                </div>
+                                <div class="lesson-item">
+                                    <i class="fas fa-clock"></i>
+                                    <div class="lesson-info">
+                                        <h4>CSS المتقدم</h4>
+                                        <p>قيد التقدم - 10/30 دقيقة</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <h3>الامتحانات القادمة</h3>
+                            <div class="exam-list">
+                                <div class="exam-item">
+                                    <div class="exam-info">
+                                        <h4>امتحان البرمجة</h4>
+                                        <p>غداً - 10:00 ص</p>
+                                    </div>
+                                    <button class="btn btn-primary">بدء الامتحان</button>
+                                </div>
+                                <div class="exam-item">
+                                    <div class="exam-info">
+                                        <h4>امتحان الرياضيات</h4>
+                                        <p>بعد غد - 2:00 م</p>
+                                    </div>
+                                    <button class="btn btn-secondary">مراجعة</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Page -->
+                <div id="settings" class="page">
+                    <div class="settings-container">
+                        <div class="card">
+                            <h3>الملف الشخصي</h3>
+                            <form class="settings-form">
+                                <div class="form-group">
+                                    <label>الاسم الكامل</label>
+                                    <input type="text" value="أحمد محمد علي" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label>البريد الإلكتروني</label>
+                                    <input type="email" value="ahmed@example.com" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label>رقم الهاتف</label>
+                                    <input type="tel" value="+966501234567" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label>تاريخ الميلاد</label>
+                                    <input type="date" value="2000-01-01" class="form-control">
+                                </div>
+                                <button type="submit" class="btn btn-primary">حفظ التغييرات</button>
+                            </form>
+                        </div>
+
+                        <div class="card">
+                            <h3>إعدادات الحساب</h3>
+                            <div class="settings-options">
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <h4>الإشعارات</h4>
+                                        <p>تلقي إشعارات عن الامتحانات والمواعيد</p>
+                                    </div>
+                                    <label class="switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <h4>الوضع الليلي</h4>
+                                        <p>تفعيل الوضع الليلي للوحة التحكم</p>
+                                    </div>
+                                    <label class="switch">
+                                        <input type="checkbox">
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <h4>تحديث تلقائي</h4>
+                                        <p>تحديث البيانات تلقائياً</p>
+                                    </div>
+                                    <label class="switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <h3>تغيير كلمة المرور</h3>
+                            <form class="password-form">
+                                <div class="form-group">
+                                    <label>كلمة المرور الحالية</label>
+                                    <input type="password" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label>كلمة المرور الجديدة</label>
+                                    <input type="password" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label>تأكيد كلمة المرور</label>
+                                    <input type="password" class="form-control">
+                                </div>
+                                <button type="submit" class="btn btn-primary">تغيير كلمة المرور</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lessons Page -->
+                <div id="lessons" class="page">
+                    <div class="lessons-container">
+                        <div class="lessons-header">
+                            <h3>الشروحات المتاحة</h3>
+                            <div class="search-box">
+                                <input type="text" placeholder="البحث في الشروحات..." class="form-control">
+                                <i class="fas fa-search"></i>
+                            </div>
+                        </div>
+
+                        <div class="lessons-grid">
+                            <div class="lesson-card">
+                                <div class="lesson-thumbnail">
+                                    <i class="fas fa-play-circle"></i>
+                                </div>
+                                <div class="lesson-content">
+                                    <h4>مقدمة في البرمجة</h4>
+                                    <p>تعلم أساسيات البرمجة من الصفر</p>
+                                    <div class="lesson-meta">
+                                        <span><i class="fas fa-clock"></i> 15 دقيقة</span>
+                                        <span><i class="fas fa-user"></i> د. محمد أحمد</span>
+                                    </div>
+                                    <div class="lesson-progress">
+                                        <div class="progress-bar">
+                                            <div class="progress" style="width: 100%"></div>
+                                        </div>
+                                        <span>مكتمل</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="lesson-card">
+                                <div class="lesson-thumbnail">
+                                    <i class="fas fa-play-circle"></i>
+                                </div>
+                                <div class="lesson-content">
+                                    <h4>أساسيات HTML</h4>
+                                    <p>تعلم لغة ترميز النصوص التشعبية</p>
+                                    <div class="lesson-meta">
+                                        <span><i class="fas fa-clock"></i> 20 دقيقة</span>
+                                        <span><i class="fas fa-user"></i> د. فاطمة علي</span>
+                                    </div>
+                                    <div class="lesson-progress">
+                                        <div class="progress-bar">
+                                            <div class="progress" style="width: 100%"></div>
+                                        </div>
+                                        <span>مكتمل</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="lesson-card">
+                                <div class="lesson-thumbnail">
+                                    <i class="fas fa-play-circle"></i>
+                                </div>
+                                <div class="lesson-content">
+                                    <h4>CSS المتقدم</h4>
+                                    <p>تصميم صفحات الويب المتقدمة</p>
+                                    <div class="lesson-meta">
+                                        <span><i class="fas fa-clock"></i> 30 دقيقة</span>
+                                        <span><i class="fas fa-user"></i> د. خالد محمد</span>
+                                    </div>
+                                    <div class="lesson-progress">
+                                        <div class="progress-bar">
+                                            <div class="progress" style="width: 33%"></div>
+                                        </div>
+                                        <span>قيد التقدم</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="lesson-card">
+                                <div class="lesson-thumbnail">
+                                    <i class="fas fa-lock"></i>
+                                </div>
+                                <div class="lesson-content">
+                                    <h4>JavaScript الأساسي</h4>
+                                    <p>برمجة الواجهات التفاعلية</p>
+                                    <div class="lesson-meta">
+                                        <span><i class="fas fa-clock"></i> 25 دقيقة</span>
+                                        <span><i class="fas fa-user"></i> د. نورا سعد</span>
+                                    </div>
+                                    <div class="lesson-progress">
+                                        <div class="progress-bar">
+                                            <div class="progress" style="width: 0%"></div>
+                                        </div>
+                                        <span>غير متاح</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Exams Page -->
+                <div id="exams" class="page">
+                    <div class="exams-container">
+                        <div class="exams-header">
+                            <h3>الامتحانات</h3>
+                            <div class="exam-filters">
+                                <button class="filter-btn active" data-filter="all">الكل</button>
+                                <button class="filter-btn" data-filter="upcoming">القادمة</button>
+                                <button class="filter-btn" data-filter="completed">المكتملة</button>
+                            </div>
+                        </div>
+
+                        <div class="exams-list">
+                            <div class="exam-card upcoming">
+                                <div class="exam-header">
+                                    <h4>امتحان البرمجة - الفصل الأول</h4>
+                                    <span class="exam-status upcoming">قادم</span>
+                                </div>
+                                <div class="exam-details">
+                                    <p><i class="fas fa-calendar"></i> غداً - 10:00 ص</p>
+                                    <p><i class="fas fa-clock"></i> 60 دقيقة</p>
+                                    <p><i class="fas fa-question-circle"></i> 20 سؤال</p>
+                                </div>
+                                <div class="exam-actions">
+                                    <button class="btn btn-primary">بدء الامتحان</button>
+                                    <button class="btn btn-secondary">مراجعة</button>
+                                </div>
+                            </div>
+
+                            <div class="exam-card upcoming">
+                                <div class="exam-header">
+                                    <h4>امتحان الرياضيات</h4>
+                                    <span class="exam-status upcoming">قادم</span>
+                                </div>
+                                <div class="exam-details">
+                                    <p><i class="fas fa-calendar"></i> بعد غد - 2:00 م</p>
+                                    <p><i class="fas fa-clock"></i> 90 دقيقة</p>
+                                    <p><i class="fas fa-question-circle"></i> 30 سؤال</p>
+                                </div>
+                                <div class="exam-actions">
+                                    <button class="btn btn-primary">بدء الامتحان</button>
+                                    <button class="btn btn-secondary">مراجعة</button>
+                                </div>
+                            </div>
+
+                            <div class="exam-card completed">
+                                <div class="exam-header">
+                                    <h4>امتحان اللغة الإنجليزية</h4>
+                                    <span class="exam-status completed">مكتمل</span>
+                                </div>
+                                <div class="exam-details">
+                                    <p><i class="fas fa-calendar"></i> أمس - 3:00 م</p>
+                                    <p><i class="fas fa-clock"></i> 45 دقيقة</p>
+                                    <p><i class="fas fa-question-circle"></i> 25 سؤال</p>
+                                    <p><i class="fas fa-star"></i> النتيجة: 85/100</p>
+                                </div>
+                                <div class="exam-actions">
+                                    <button class="btn btn-success">عرض النتائج</button>
+                                    <button class="btn btn-secondary">مراجعة</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Page -->
+                <div id="payment" class="page">
+                    <div class="payment-container">
+                        <div class="payment-header">
+                            <h3>الدفع والاشتراك</h3>
+                        </div>
+
+                        <div class="payment-content">
+                            <div class="subscription-card">
+                                <h4>الاشتراك الحالي</h4>
+                                <div class="subscription-info">
+                                    <div class="plan-info">
+                                        <h5>الخطة الأساسية</h5>
+                                        <p>وصول كامل لجميع الشروحات والامتحانات</p>
+                                    </div>
+                                    <div class="plan-price">
+                                        <span class="price">99 ريال</span>
+                                        <span class="period">/شهر</span>
+                                    </div>
+                                </div>
+                                <div class="subscription-status">
+                                    <span class="status active">نشط</span>
+                                    <p>ينتهي في: 15 مارس 2024</p>
+                                </div>
+                            </div>
+
+                            <div class="payment-methods">
+                                <h4>طرق الدفع</h4>
+                                <div class="payment-methods-list">
+                                    <div class="payment-method">
+                                        <i class="fab fa-cc-visa"></i>
+                                        <span>Visa</span>
+                                        <span class="card-number">**** 1234</span>
+                                    </div>
+                                    <div class="payment-method">
+                                        <i class="fab fa-cc-mastercard"></i>
+                                        <span>Mastercard</span>
+                                        <span class="card-number">**** 5678</span>
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary">إضافة طريقة دفع</button>
+                            </div>
+
+                            <div class="payment-history">
+                                <h4>سجل المدفوعات</h4>
+                                <div class="history-list">
+                                    <div class="history-item">
+                                        <div class="history-info">
+                                            <h5>دفعة شهرية</h5>
+                                            <p>15 فبراير 2024</p>
+                                        </div>
+                                        <div class="history-amount">
+                                            <span class="amount">99 ريال</span>
+                                            <span class="status success">مدفوع</span>
+                                        </div>
+                                    </div>
+                                    <div class="history-item">
+                                        <div class="history-info">
+                                            <h5>دفعة شهرية</h5>
+                                            <p>15 يناير 2024</p>
+                                        </div>
+                                        <div class="history-amount">
+                                            <span class="amount">99 ريال</span>
+                                            <span class="status success">مدفوع</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grades Page -->
+                <div id="grades" class="page">
+                    <div class="grades-container">
+                        <div class="grades-header">
+                            <h3>الدرجات والتقييمات</h3>
+                            <div class="grade-filters">
+                                <select class="form-control">
+                                    <option>جميع المواد</option>
+                                    <option>البرمجة</option>
+                                    <option>الرياضيات</option>
+                                    <option>اللغة الإنجليزية</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grades-content">
+                            <div class="overall-stats">
+                                <div class="stat-card">
+                                    <h4>المتوسط العام</h4>
+                                    <div class="grade-circle">
+                                        <span class="grade-number">85</span>
+                                        <span class="grade-total">/100</span>
+                                    </div>
+                                </div>
+                                <div class="stat-card">
+                                    <h4>الترتيب</h4>
+                                    <div class="rank-info">
+                                        <span class="rank-number">5</span>
+                                        <span class="rank-total">من 120</span>
+                                    </div>
+                                </div>
+                                <div class="stat-card">
+                                    <h4>النسبة المئوية</h4>
+                                    <div class="percentage-info">
+                                        <span class="percentage">85%</span>
+                                        <div class="progress-bar">
+                                            <div class="progress" style="width: 85%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="grades-list">
+                                <div class="grade-item">
+                                    <div class="subject-info">
+                                        <h4>البرمجة</h4>
+                                        <p>د. محمد أحمد</p>
+                                    </div>
+                                    <div class="grade-details">
+                                        <div class="grade-breakdown">
+                                            <span>الواجبات: 90/100</span>
+                                            <span>الامتحانات: 85/100</span>
+                                            <span>المشاريع: 88/100</span>
+                                        </div>
+                                        <div class="final-grade">
+                                            <span class="grade">87</span>
+                                            <span class="grade-total">/100</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="grade-item">
+                                    <div class="subject-info">
+                                        <h4>الرياضيات</h4>
+                                        <p>د. فاطمة علي</p>
+                                    </div>
+                                    <div class="grade-details">
+                                        <div class="grade-breakdown">
+                                            <span>الواجبات: 95/100</span>
+                                            <span>الامتحانات: 80/100</span>
+                                            <span>المشاريع: 90/100</span>
+                                        </div>
+                                        <div class="final-grade">
+                                            <span class="grade">88</span>
+                                            <span class="grade-total">/100</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="grade-item">
+                                    <div class="subject-info">
+                                        <h4>اللغة الإنجليزية</h4>
+                                        <p>د. نورا سعد</p>
+                                    </div>
+                                    <div class="grade-details">
+                                        <div class="grade-breakdown">
+                                            <span>الواجبات: 85/100</span>
+                                            <span>الامتحانات: 85/100</span>
+                                            <span>المشاريع: 82/100</span>
+                                        </div>
+                                        <div class="final-grade">
+                                            <span class="grade">84</span>
+                                            <span class="grade-total">/100</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="grade-chart">
+                                <h4>تطور الدرجات</h4>
+                                <div class="chart-container">
+                                    <canvas id="gradeChart" width="400" height="200"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
